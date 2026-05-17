@@ -4,6 +4,9 @@ import { useState } from "react";
 function App() {
   const[valorMin, setvalorMin] = useState(0);
   const[valorMax, setvalorMax] = useState(100);
+  function buttonAlert(params) {
+    alert('UOU BOTÃO CLICADO')
+  }
 
   return (
     <div>
@@ -18,7 +21,7 @@ function App() {
       onChange={(e) => setvalorMax(e.target.value)} 
       />
 
-      
+      <button onClick={buttonAlert}>Sortear</button>
     </div>
   );
 }
