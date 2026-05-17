@@ -2,10 +2,18 @@ import { useState } from "react";
 
 
 function App() {
-  const[valorMin, setvalorMin] = useState(0);
-  const[valorMax, setvalorMax] = useState(100);
-  function buttonAlert(params) {
-    alert('UOU BOTÃO CLICADO')
+  const[valorMin, setvalorMin] = useState(1);
+  const[valorMax, setvalorMax] = useState(10);
+  const[resultado, setResultado] = useState(null);
+
+  function buttonNumAleatorio(params) {
+    const min = Number(valorMin);
+    const max = Number(valorMax);
+
+    const resultado = Math.floor(Math.random() * (max - min + 1)) + min;
+
+
+    setResultado(resultado);
   }
 
   return (
@@ -21,7 +29,8 @@ function App() {
       onChange={(e) => setvalorMax(e.target.value)} 
       />
 
-      <button onClick={buttonAlert}>Sortear</button>
+      <button onClick={buttonNumAleatorio}>Sortear</button>
+      <h2>Número Sorteado: {resultado}</h2>
     </div>
   );
 }
